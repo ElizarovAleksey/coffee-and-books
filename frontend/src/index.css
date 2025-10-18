@@ -1,0 +1,82 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* === Базовые стили для кофейни === */
+body {
+  @apply bg-milk text-coffee font-sans antialiased m-0 p-0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+}
+
+/* === Глобальные стили для заголовков === */
+h1, h2, h3, h4, h5, h6 {
+  @apply font-serif text-coffee;
+}
+
+/* === Ссылки === */
+a {
+  @apply text-coffee hover:text-cream transition-colors duration-200;
+  text-decoration: none;
+}
+
+/* === Код и выделение === */
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New', monospace;
+  background-color: #f8f4f0;
+  color: #4b2e05;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+/* === Общий контейнер страниц === */
+.page-container {
+  @apply max-w-5xl mx-auto px-4 py-6;
+}
+
+/* === Кнопки === */
+.btn {
+  @apply bg-coffee text-cream px-4 py-2 rounded-md font-semibold hover:bg-[#3a2404] transition;
+}
+
+/* === Хэдер и футер === */
+header, footer {
+  @apply bg-coffee text-cream p-4;
+}
+
+/* === Для отзывов или карточек меню === */
+.card {
+  @apply bg-white shadow-md rounded-xl p-4 hover:shadow-lg transition;
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fade-in 1s ease-out forwards;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.8s ease-out forwards;
+}
+
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+.delay-400 { animation-delay: 0.4s; }
+.delay-500 { animation-delay: 0.5s; }
+.delay-600 { animation-delay: 0.6s; }
+.delay-800 { animation-delay: 0.8s; }
