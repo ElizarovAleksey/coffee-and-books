@@ -1,0 +1,25 @@
+services:
+  mongo:
+    image: mongo
+    container_name: coffee_mongo
+    ports:
+      - "27017:27017"
+    volumes:
+      - ./data:/data/db
+
+  backend:
+    build: ./backend
+    container_name: coffee_backend
+    ports:
+      - "5000:5000"
+    env_file: ./backend/.env
+    depends_on:
+      - mongo
+
+  frontend:
+    build: ./frontend
+    container_name: coffee_frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
